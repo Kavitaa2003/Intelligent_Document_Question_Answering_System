@@ -1,8 +1,16 @@
-﻿.venv/
+.venv/
 venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .env
+data/
+*.npy
+*.faiss
+*.log
+results/human_review.csv
+results/chunking/human_review.csv
+
 .env.*
 !.env.example
 .DS_Store

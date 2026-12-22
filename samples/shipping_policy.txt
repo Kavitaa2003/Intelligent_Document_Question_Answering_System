@@ -1,0 +1,6 @@
+NORTHSTAR SHIPPING POLICY (fictional training document)
+Standard shipping takes 3 to 5 business days.
+Orders above INR 2,000 qualify for free standard delivery.
+Express shipping costs INR 250 and takes 1 business day.
+Tracking details are sent by email after an order is dispatched.
+Delivery is unavailable on Sundays.

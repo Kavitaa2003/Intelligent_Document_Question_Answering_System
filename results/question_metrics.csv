@@ -1,0 +1,51 @@
+variant,id,category,gold_evidence,retrieved_evidence,precision,recall,mrr,key_phrase_coverage,abstained,unanswerable,retrieval_ms,generation_ms
+keyword,q01,direct,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,1.65,0.15
+keyword,q02,direct,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.06,0.11
+keyword,q03,direct,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5,0.25,1.0,1.0,1.0,False,False,0.02,0.05
+keyword,q04,direct,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.09
+keyword,q05,direct,shipping_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.08
+keyword,q06,direct,shipping_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.02
+keyword,q07,direct,shipping_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5,0.25,1.0,1.0,1.0,False,False,0.02,0.08
+keyword,q08,direct,supplier_policy.txt::Lines 1-6,supplier_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6,0.25,1.0,1.0,0.5,False,False,0.01,0.06
+keyword,q09,direct,supplier_policy.txt::Lines 1-6,supplier_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5 | security_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.08
+keyword,q10,direct,warranty_policy.txt::Lines 1-5,warranty_policy.txt::Lines 1-5,0.25,1.0,1.0,1.0,False,False,0.01,0.03
+keyword,q11,direct,warranty_policy.txt::Lines 1-5,warranty_policy.txt::Lines 1-5,0.25,1.0,1.0,1.0,False,False,0.01,0.02
+keyword,q12,direct,warranty_policy.txt::Lines 1-5,warranty_policy.txt::Lines 1-5 | travel_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.11
+keyword,q13,direct,travel_policy.txt::Lines 1-6,travel_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.32
+keyword,q14,direct,security_policy.txt::Lines 1-6,security_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.07
+keyword,q15,direct,support_policy.txt::Lines 1-6,support_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.05
+keyword,q16,paraphrase,refund_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6,0.0,0.0,0.0,0.0,False,False,0.02,0.08
+keyword,q17,paraphrase,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.12
+keyword,q18,paraphrase,shipping_policy.txt::Lines 1-6,supplier_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6,0.25,1.0,0.3333333333333333,0.0,False,False,0.02,0.07
+keyword,q19,paraphrase,leave_policy.txt::Lines 1-6,leave_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.02,0.08
+keyword,q20,paraphrase,leave_policy.txt::Lines 1-6,leave_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6,0.25,1.0,1.0,0.0,False,False,0.01,0.08
+keyword,q21,paraphrase,supplier_policy.txt::Lines 1-6,support_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6,0.0,0.0,0.0,0.0,False,False,0.01,0.04
+keyword,q22,paraphrase,travel_policy.txt::Lines 1-6,,0.0,0.0,0.0,0.0,True,False,0.01,0.0
+keyword,q23,paraphrase,security_policy.txt::Lines 1-6,security_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.25,1.0,1.0,0.0,False,False,0.02,0.07
+keyword,q24,paraphrase,support_policy.txt::Lines 1-6,leave_policy.txt::Lines 1-6,0.0,0.0,0.0,0.0,False,False,0.01,0.03
+keyword,q25,paraphrase,support_policy.txt::Lines 1-6,supplier_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5,0.0,0.0,0.0,0.0,False,False,0.03,0.07
+keyword,q26,numeric,refund_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.08
+keyword,q27,numeric,shipping_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.02
+keyword,q28,numeric,leave_policy.txt::Lines 1-6,leave_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.1
+keyword,q29,numeric,travel_policy.txt::Lines 1-6,travel_policy.txt::Lines 1-6,0.25,1.0,1.0,1.0,False,False,0.01,0.02
+keyword,q30,numeric,security_policy.txt::Lines 1-6,,0.0,0.0,0.0,0.0,True,False,0.01,0.0
+keyword,q31,multi,refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6,0.5,1.0,1.0,0.5,False,False,0.02,0.08
+keyword,q32,multi,shipping_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5,warranty_policy.txt::Lines 1-5 | shipping_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.01,0.12
+keyword,q33,multi,leave_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6,leave_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,0.5,1.0,1.0,0.5,False,False,0.02,0.08
+keyword,q34,multi,security_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6,support_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.01,0.08
+keyword,q35,multi,refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5 | security_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.02,0.07
+keyword,q36,multi,shipping_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6,shipping_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.01,0.04
+keyword,q37,multi,support_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6,support_policy.txt::Lines 1-6 | security_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.04,0.08
+keyword,q38,multi,leave_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6,travel_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5,0.5,1.0,1.0,1.0,False,False,0.02,0.08
+keyword,q39,multi,warranty_policy.txt::Lines 1-5 | supplier_policy.txt::Lines 1-6,supplier_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5 | shipping_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6,0.5,1.0,1.0,1.0,False,False,0.02,0.08
+keyword,q40,multi,warranty_policy.txt::Lines 1-5 | travel_policy.txt::Lines 1-6,travel_policy.txt::Lines 1-6 | warranty_policy.txt::Lines 1-5 | supplier_policy.txt::Lines 1-6 | leave_policy.txt::Lines 1-6,0.5,1.0,1.0,0.6666666666666666,False,False,0.02,0.08
+keyword,q41,unanswerable,,,,,,,True,True,0.01,0.0
+keyword,q42,unanswerable,,travel_policy.txt::Lines 1-6,,,,,False,True,0.01,0.02
+keyword,q43,unanswerable,,,,,,,True,True,0.01,0.0
+keyword,q44,unanswerable,,,,,,,True,True,0.0,0.0
+keyword,q45,unanswerable,,,,,,,True,True,0.0,0.0
+keyword,q46,unanswerable,,refund_policy.txt::Lines 1-6 | shipping_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6 | support_policy.txt::Lines 1-6,,,,,False,True,0.03,0.08
+keyword,q47,unanswerable,,,,,,,True,True,0.01,0.0
+keyword,q48,unanswerable,,,,,,,True,True,0.01,0.0
+keyword,q49,unanswerable,,shipping_policy.txt::Lines 1-6 | travel_policy.txt::Lines 1-6 | refund_policy.txt::Lines 1-6 | supplier_policy.txt::Lines 1-6,,,,,False,True,0.01,0.07
+keyword,q50,unanswerable,,,,,,,True,True,0.01,0.0

@@ -1,0 +1,6 @@
+NORTHSTAR SUPPORT POLICY (fictional training document)
+Customer support operates Monday through Friday, 9 AM to 6 PM Indian Standard Time.
+Urgent requests receive an initial response within 2 business hours.
+Standard requests receive an initial response within 1 business day.
+Support cases can be opened by email or through the support portal.
+Customers should provide their order identification number.

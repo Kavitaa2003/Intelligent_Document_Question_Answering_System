@@ -1,0 +1,589 @@
+[
+  {
+    "id": "q01",
+    "category": "direct",
+    "question": "What is the refund request period?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "30 calendar days after delivery",
+    "key_phrases": [
+      "30 calendar days"
+    ]
+  },
+  {
+    "id": "q02",
+    "category": "direct",
+    "question": "What condition must returned goods meet?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "Unused with the original invoice",
+    "key_phrases": [
+      "unused",
+      "original invoice"
+    ]
+  },
+  {
+    "id": "q03",
+    "category": "direct",
+    "question": "Which products cannot be returned?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "Personalized products",
+    "key_phrases": [
+      "personalized products"
+    ]
+  },
+  {
+    "id": "q04",
+    "category": "direct",
+    "question": "Where are refund requests submitted?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "Customer support portal",
+    "key_phrases": [
+      "customer support portal"
+    ]
+  },
+  {
+    "id": "q05",
+    "category": "direct",
+    "question": "How long does standard shipping take?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6"
+    ],
+    "expected": "3 to 5 business days",
+    "key_phrases": [
+      "3 to 5 business days"
+    ]
+  },
+  {
+    "id": "q06",
+    "category": "direct",
+    "question": "How are tracking details sent?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6"
+    ],
+    "expected": "Email after dispatch",
+    "key_phrases": [
+      "email"
+    ]
+  },
+  {
+    "id": "q07",
+    "category": "direct",
+    "question": "On which day is delivery unavailable?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6"
+    ],
+    "expected": "Sundays",
+    "key_phrases": [
+      "sundays"
+    ]
+  },
+  {
+    "id": "q08",
+    "category": "direct",
+    "question": "What is required for supplier onboarding?",
+    "evidence": [
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "Valid GST identification number and signed service agreement",
+    "key_phrases": [
+      "gst identification number",
+      "signed service agreement"
+    ]
+  },
+  {
+    "id": "q09",
+    "category": "direct",
+    "question": "What must the supplier invoice include?",
+    "evidence": [
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "Purchase order number",
+    "key_phrases": [
+      "purchase order number"
+    ]
+  },
+  {
+    "id": "q10",
+    "category": "direct",
+    "question": "What defects does the electronic warranty cover?",
+    "evidence": [
+      "warranty_policy.txt::Lines 1-5"
+    ],
+    "expected": "Manufacturing defects",
+    "key_phrases": [
+      "manufacturing defects"
+    ]
+  },
+  {
+    "id": "q11",
+    "category": "direct",
+    "question": "What is excluded from product warranty?",
+    "evidence": [
+      "warranty_policy.txt::Lines 1-5"
+    ],
+    "expected": "Accidental damage and normal wear",
+    "key_phrases": [
+      "accidental damage",
+      "normal wear"
+    ]
+  },
+  {
+    "id": "q12",
+    "category": "direct",
+    "question": "What evidence is required for warranty claims?",
+    "evidence": [
+      "warranty_policy.txt::Lines 1-5"
+    ],
+    "expected": "Proof of purchase and serial number",
+    "key_phrases": [
+      "proof of purchase",
+      "serial number"
+    ]
+  },
+  {
+    "id": "q13",
+    "category": "direct",
+    "question": "Who approves international trips?",
+    "evidence": [
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "Department head",
+    "key_phrases": [
+      "department head"
+    ]
+  },
+  {
+    "id": "q14",
+    "category": "direct",
+    "question": "What is required for remote access?",
+    "evidence": [
+      "security_policy.txt::Lines 1-6"
+    ],
+    "expected": "Multi-factor authentication",
+    "key_phrases": [
+      "multi-factor authentication"
+    ]
+  },
+  {
+    "id": "q15",
+    "category": "direct",
+    "question": "How can a customer open a support case?",
+    "evidence": [
+      "support_policy.txt::Lines 1-6"
+    ],
+    "expected": "Email or support portal",
+    "key_phrases": [
+      "email",
+      "support portal"
+    ]
+  },
+  {
+    "id": "q16",
+    "category": "paraphrase",
+    "question": "How long do I have to get my money back after receiving an order?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "30 calendar days",
+    "key_phrases": [
+      "30 calendar days"
+    ]
+  },
+  {
+    "id": "q17",
+    "category": "paraphrase",
+    "question": "Where does my money go after a return is approved?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "Original payment method",
+    "key_phrases": [
+      "original payment method"
+    ]
+  },
+  {
+    "id": "q18",
+    "category": "paraphrase",
+    "question": "How much must I spend to avoid regular delivery fees?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6"
+    ],
+    "expected": "Above INR 2,000",
+    "key_phrases": [
+      "inr 2,000"
+    ]
+  },
+  {
+    "id": "q19",
+    "category": "paraphrase",
+    "question": "How many holiday days does a worker receive each year?",
+    "evidence": [
+      "leave_policy.txt::Lines 1-6"
+    ],
+    "expected": "18 paid annual leave days",
+    "key_phrases": [
+      "18"
+    ]
+  },
+  {
+    "id": "q20",
+    "category": "paraphrase",
+    "question": "Can a staff member save vacation days for next year?",
+    "evidence": [
+      "leave_policy.txt::Lines 1-6"
+    ],
+    "expected": "Up to 6 unused annual leave days",
+    "key_phrases": [
+      "6"
+    ]
+  },
+  {
+    "id": "q21",
+    "category": "paraphrase",
+    "question": "When will a vendor receive money for an accepted bill?",
+    "evidence": [
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "45 calendar days",
+    "key_phrases": [
+      "45 calendar days"
+    ]
+  },
+  {
+    "id": "q22",
+    "category": "paraphrase",
+    "question": "Can I claim money back for work-related journeys?",
+    "evidence": [
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "Approved business travel expenses with receipts",
+    "key_phrases": [
+      "receipts"
+    ]
+  },
+  {
+    "id": "q23",
+    "category": "paraphrase",
+    "question": "How long after a cyber problem should a worker notify the company?",
+    "evidence": [
+      "security_policy.txt::Lines 1-6"
+    ],
+    "expected": "2 hours",
+    "key_phrases": [
+      "2 hours"
+    ]
+  },
+  {
+    "id": "q24",
+    "category": "paraphrase",
+    "question": "When are helpdesk staff available during the week?",
+    "evidence": [
+      "support_policy.txt::Lines 1-6"
+    ],
+    "expected": "Monday through Friday 9 AM to 6 PM IST",
+    "key_phrases": [
+      "monday through friday",
+      "9 am to 6 pm"
+    ]
+  },
+  {
+    "id": "q25",
+    "category": "paraphrase",
+    "question": "What details help service staff identify my purchase?",
+    "evidence": [
+      "support_policy.txt::Lines 1-6"
+    ],
+    "expected": "Order identification number",
+    "key_phrases": [
+      "order identification number"
+    ]
+  },
+  {
+    "id": "q26",
+    "category": "numeric",
+    "question": "How long does it take for an approved refund to be credited?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6"
+    ],
+    "expected": "7 business days",
+    "key_phrases": [
+      "7 business days"
+    ]
+  },
+  {
+    "id": "q27",
+    "category": "numeric",
+    "question": "What does express shipping cost?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6"
+    ],
+    "expected": "INR 250",
+    "key_phrases": [
+      "inr 250"
+    ]
+  },
+  {
+    "id": "q28",
+    "category": "numeric",
+    "question": "How many sick leave days are provided?",
+    "evidence": [
+      "leave_policy.txt::Lines 1-6"
+    ],
+    "expected": "10 sick leave days",
+    "key_phrases": [
+      "10 sick leave days"
+    ]
+  },
+  {
+    "id": "q29",
+    "category": "numeric",
+    "question": "What is the daily meal allowance cap?",
+    "evidence": [
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "INR 800",
+    "key_phrases": [
+      "inr 800"
+    ]
+  },
+  {
+    "id": "q30",
+    "category": "numeric",
+    "question": "What is the minimum password length?",
+    "evidence": [
+      "security_policy.txt::Lines 1-6"
+    ],
+    "expected": "12 characters",
+    "key_phrases": [
+      "12 characters"
+    ]
+  },
+  {
+    "id": "q31",
+    "category": "multi",
+    "question": "Compare customer refund request deadline with supplier invoice payment deadline.",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6",
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "30 calendar days and 45 calendar days",
+    "key_phrases": [
+      "30 calendar days",
+      "45 calendar days"
+    ]
+  },
+  {
+    "id": "q32",
+    "category": "multi",
+    "question": "State standard shipping duration and the electronic warranty period.",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6",
+      "warranty_policy.txt::Lines 1-5"
+    ],
+    "expected": "3 to 5 business days and 12 months",
+    "key_phrases": [
+      "3 to 5 business days",
+      "12-month"
+    ]
+  },
+  {
+    "id": "q33",
+    "category": "multi",
+    "question": "How many annual leave days are granted and what is the hotel reimbursement cap?",
+    "evidence": [
+      "leave_policy.txt::Lines 1-6",
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "18 days and INR 3,500",
+    "key_phrases": [
+      "18",
+      "inr 3,500"
+    ]
+  },
+  {
+    "id": "q34",
+    "category": "multi",
+    "question": "What is the remote access requirement and how can support cases be opened?",
+    "evidence": [
+      "security_policy.txt::Lines 1-6",
+      "support_policy.txt::Lines 1-6"
+    ],
+    "expected": "Multi-factor authentication; email or support portal",
+    "key_phrases": [
+      "multi-factor authentication",
+      "support portal"
+    ]
+  },
+  {
+    "id": "q35",
+    "category": "multi",
+    "question": "What must returned goods include and what must a supplier invoice include?",
+    "evidence": [
+      "refund_policy.txt::Lines 1-6",
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "Original invoice and purchase order number",
+    "key_phrases": [
+      "original invoice",
+      "purchase order number"
+    ]
+  },
+  {
+    "id": "q36",
+    "category": "multi",
+    "question": "What is the express shipping cost and meal reimbursement cap?",
+    "evidence": [
+      "shipping_policy.txt::Lines 1-6",
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "INR 250 and INR 800",
+    "key_phrases": [
+      "inr 250",
+      "inr 800"
+    ]
+  },
+  {
+    "id": "q37",
+    "category": "multi",
+    "question": "How long do urgent support requests take to receive a response, and when must security incidents be reported?",
+    "evidence": [
+      "support_policy.txt::Lines 1-6",
+      "security_policy.txt::Lines 1-6"
+    ],
+    "expected": "2 business hours and 2 hours",
+    "key_phrases": [
+      "2 business hours",
+      "2 hours"
+    ]
+  },
+  {
+    "id": "q38",
+    "category": "multi",
+    "question": "How early should leave requests be submitted and when must travel claims be submitted?",
+    "evidence": [
+      "leave_policy.txt::Lines 1-6",
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "5 working days and 15 calendar days",
+    "key_phrases": [
+      "5 working days",
+      "15 calendar days"
+    ]
+  },
+  {
+    "id": "q39",
+    "category": "multi",
+    "question": "What is the warranty duration for replacement units and when do late delivery penalties apply to suppliers?",
+    "evidence": [
+      "warranty_policy.txt::Lines 1-5",
+      "supplier_policy.txt::Lines 1-6"
+    ],
+    "expected": "90 days or remaining warranty; delay greater than 10 business days",
+    "key_phrases": [
+      "90-day",
+      "10 business days"
+    ]
+  },
+  {
+    "id": "q40",
+    "category": "multi",
+    "question": "What must users submit for warranty claims and for travel reimbursement?",
+    "evidence": [
+      "warranty_policy.txt::Lines 1-5",
+      "travel_policy.txt::Lines 1-6"
+    ],
+    "expected": "Proof of purchase, serial number, and receipts",
+    "key_phrases": [
+      "proof of purchase",
+      "serial number",
+      "receipts"
+    ]
+  },
+  {
+    "id": "q41",
+    "category": "unanswerable",
+    "question": "Who is the chief executive officer?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q42",
+    "category": "unanswerable",
+    "question": "What is the head office address?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q43",
+    "category": "unanswerable",
+    "question": "What is the exchange conversion rate for USD?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q44",
+    "category": "unanswerable",
+    "question": "What is the stock ticker symbol?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q45",
+    "category": "unanswerable",
+    "question": "What is the marketing budget?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q46",
+    "category": "unanswerable",
+    "question": "What is the exact refund amount for order 789?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q47",
+    "category": "unanswerable",
+    "question": "What is the name of the cybersecurity manager?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q48",
+    "category": "unanswerable",
+    "question": "How much does the CEO earn annually?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q49",
+    "category": "unanswerable",
+    "question": "What is the international express delivery price?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  },
+  {
+    "id": "q50",
+    "category": "unanswerable",
+    "question": "What is the current warehouse inventory count?",
+    "evidence": [],
+    "expected": "Not found",
+    "key_phrases": []
+  }
+]

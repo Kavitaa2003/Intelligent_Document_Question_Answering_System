@@ -1,0 +1,33 @@
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_api_upload_ask_delete_persist (test_rag.APITests.test_api_upload_ask_delete_persist) ... ok
+test_cache_removed_after_delete (test_rag.APITests.test_cache_removed_after_delete) ... ok
+test_duplicate_and_invalid_scope (test_rag.APITests.test_duplicate_and_invalid_scope) ... ok
+test_local_security_and_health (test_rag.APITests.test_local_security_and_health) ... ok
+test_model_fallback_strict (test_rag.APITests.test_model_fallback_strict) ... ok
+test_no_evidence_and_no_documents (test_rag.APITests.test_no_evidence_and_no_documents) ... ok
+test_semantic_and_reranking_api_with_doubles (test_rag.APITests.test_semantic_and_reranking_api_with_doubles) ... ok
+test_boundary_split_and_stable_ids (test_rag.CoreTests.test_boundary_split_and_stable_ids) ... ok
+test_citation_no_evidence (test_rag.CoreTests.test_citation_no_evidence) ... ok
+test_cosine_normalization (test_rag.CoreTests.test_cosine_normalization) ... ok
+test_dataset (test_rag.CoreTests.test_dataset) ... ok
+test_faiss_padding_fix (test_rag.CoreTests.test_faiss_padding_fix) ... ok
+test_fixed_chunk_size_and_overlap (test_rag.CoreTests.test_fixed_chunk_size_and_overlap) ... ok
+test_judge_does_not_invent_scores (test_rag.CoreTests.test_judge_does_not_invent_scores) ... ok
+test_lexical_rank (test_rag.CoreTests.test_lexical_rank) ... ok
+test_metrics_and_dedup (test_rag.CoreTests.test_metrics_and_dedup) ... ok
+test_reject_bad_config (test_rag.CoreTests.test_reject_bad_config) ... ok
+test_rrf_merges_and_orders (test_rag.CoreTests.test_rrf_merges_and_orders) ... ok
+test_semantic_and_hybrid_ranking_doubles (test_rag.CoreTests.test_semantic_and_hybrid_ranking_doubles) ... ok
+test_valid_citations_and_fallback (test_rag.CoreTests.test_valid_citations_and_fallback) ... ok
+test_vector_cache_and_exact_numpy (test_rag.CoreTests.test_vector_cache_and_exact_numpy) ... ok
+test_docx (test_rag.DocumentTests.test_docx) ... ok
+test_invalid_formats (test_rag.DocumentTests.test_invalid_formats) ... ok
+test_pdf_with_real_text (test_rag.DocumentTests.test_pdf_with_real_text) ... ok
+test_real_ocr (test_rag.DocumentTests.test_real_ocr) ... ok
+test_txt_and_locations (test_rag.DocumentTests.test_txt_and_locations) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.503s
+
+OK
