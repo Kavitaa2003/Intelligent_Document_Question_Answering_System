@@ -1,0 +1,5 @@
+-r requirements-core.txt
+streamlit>=1.40,<2
+pandas>=2.2,<4
+sentence-transformers>=3.4,<7
+faiss-cpu>=1.9,<2

@@ -1,0 +1,6 @@
+variant,questions,answerable,precision_at_k,recall_at_k,mrr_at_k,key_phrase_coverage,unanswerable_abstention_rate,answerable_abstention_rate,faithfulness_judge,judge_graded,generated_llm,generation_warnings,vector_backend,first_retrieval_ms,mean_warm_retrieval_ms,mean_generation_ms
+keyword,50,40,0.275,0.85,0.8333,0.7292,0.7,0.05,,0,0,0,,0.72,0.0159,0.0756
+keyword-fixed-500-100,50,40,0.275,0.85,0.8333,0.7292,0.7,0.05,,0,0,0,,0.44,0.0153,0.0716
+keyword-fixed-300-50,50,40,0.275,0.85,0.8208,0.7167,0.7,0.05,,0,0,0,,0.46,0.0155,0.0524
+keyword-recursive-500-100,50,40,0.275,0.85,0.8333,0.7292,0.7,0.05,,0,0,0,,0.38,0.0151,0.0756
+keyword-recursive-1000-200,50,40,0.275,0.85,0.8333,0.7292,0.7,0.05,,0,0,0,,0.43,0.0135,0.0658

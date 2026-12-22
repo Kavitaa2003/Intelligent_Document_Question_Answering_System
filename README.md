@@ -1,136 +1,112 @@
-# Intelligent Document Question Answering System using RAG
+# Intelligent Document Question Answering System
+### Hybrid RAG · Neural Reranking · AI Evaluation
 
-## About the Project
+A local, single-user document question answering project by Kavita Anil Shewale. This version extends the original Streamlit + PyPDF2 + Sentence Transformers + FAISS + Ollama prototype into a modular retrieval and evaluation application. It is designed for learning and AI engineer / GenAI intern portfolio demonstrations, not production deployment.
 
-This project allows users to upload a PDF document and ask questions about its content. It uses Retrieval-Augmented Generation (RAG) to find relevant information from the PDF and generate answers using a locally running Llama 3 model.
+## What it does
 
-## Technologies Used
+1. Upload PDF, DOCX or TXT documents; optionally OCR scanned PDF pages.
+2. Extract text with page, paragraph or line-range metadata and store it locally.
+3. Split text using configurable fixed windows or sentence/word boundary-aware (recursive-style) windows.
+4. Retrieve evidence via BM25, semantic FAISS search, hybrid reciprocal rank fusion, or hybrid cross-encoder reranking.
+5. Generate a citation-bearing answer with a downloaded Ollama model, or return explicitly labeled extractive evidence without an LLM.
+6. Inspect retrieved excerpts, rank scores, source locations, latency and evaluation metrics.
 
-- Python
-- Streamlit
-- PyPDF2
-- Sentence Transformers
-- FAISS
-- NumPy
-- Ollama
-- Llama 3
+No hosting, API keys, cloud database or paid LLM API is required. First-time dependency and model downloads need internet. Inference uses CPU and local Ollama at 127.0.0.1. Uploaded extracted text and vectors remain in the local data directory. This is not an authenticated or encrypted multi-user service.
 
-## Features
+## Quick start on Windows
 
-- Upload PDF documents.
-- Extract text from PDF files.
-- Split text into smaller chunks.
-- Convert text into embeddings.
-- Store embeddings using FAISS.
-- Search for relevant information based on a question.
-- Generate answers using Llama 3.
-- Display retrieved context and answers in a web interface.
+Install 64-bit Python 3.12, Git (optional if downloading ZIP), and optionally Ollama and Tesseract. Use Python 3.12 for dependency compatibility. In a terminal at the project root:
 
-## How the Project Works
+    setup.bat
 
-1. Upload a PDF document.
-2. Extract text from the PDF.
-3. Split the text into smaller chunks.
-4. Generate embeddings using Sentence Transformers.
-5. Store the embeddings in FAISS.
-6. Enter a question about the PDF.
-7. Retrieve the most relevant text chunks.
-8. Send the question and context to Llama 3.
-9. Display the generated answer.
+This installs the full dependencies in a virtual environment. If installing PyTorch is too large, or the machine has limited RAM, start with `setup_core.bat` instead and use the API/CLI. Full dependency installation and real model execution must be checked on the target laptop.
 
-## Installation and Setup
+In two separate terminal windows:
 
-### 1. Clone the Repository
+    start_backend.bat
+    start_ui.bat
 
-Open Command Prompt or PowerShell and run:
+Open **http://127.0.0.1:8501**. Backend docs: http://127.0.0.1:8000/docs. The Swagger interface may need internet for its CDN assets.
 
-```bash
-git clone https://github.com/Kavitaa2003/Intelligent_Document_Question_Answering_System.git
+For a first run:
+- Choose Document library, upload any of the fictional sample TXT files.
+- Choose Ask documents and BM25 mode with the LLM unchecked.
+- Ask a question, inspect evidence, then repeat using Semantic, Hybrid and Reranked.
+- The first semantic or reranker call downloads a small pretrained model. Wait for it to finish. If memory is tight, use keyword mode or only semantic mode.
+- Enable local Ollama generation only after you have a model installed. In a terminal:
+
+      ollama pull llama3
+
+  The original Llama 3 default may be too large for an 8 GB laptop. A smaller alternative to try is `ollama pull qwen2.5:1.5b` and change `LLM_MODEL=qwen2.5:1.5b` and `JUDGE_MODEL=qwen2.5:1.5b` in .env. Actual memory and speed depend on hardware and model. Restart the backend after editing .env.
+- For offline-only model loading after initial download, set `OFFLINE_MODELS=1`.
+- Optional OCR: install Tesseract and set TESSERACT_CMD in .env. OCR is English-oriented by default.
+
+### Manual commands instead of batch files
+
+    py -3.12 -m venv .venv
+    .venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+    .venv\Scripts\python.exe -m uvicorn rag.api:app --host 127.0.0.1 --port 8000
+    .venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+
+### Lightweight offline terminal mode
+After setup_core.bat, use an activated environment:
+
+    .venv\Scripts\activate.bat
+    python -m rag.cli add samples/refund_policy.txt
+    python -m rag.cli list
+    python -m rag.cli ask "What is the refund policy?" --mode keyword
+
+Use the actual sample filenames shown in samples/. CLI and API share a local library; do not run them simultaneously against the same data directory.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[Streamlit / CLI] --> A[FastAPI / RAG Service]
+  A --> I[Ingestion & metadata]
+  I --> C[Chunking]
+  C --> B[BM25]
+  C --> V[Sentence Transformer + FAISS]
+  B --> F[Reciprocal rank fusion]
+  V --> F
+  F --> R[Optional Cross-Encoder]
+  R --> G[Local Ollama or extractive fallback]
+  F --> G
+  G --> S[Answer and citations]
+  A --> E[Evaluation & timings]
 ```
 
-Go to the project folder:
+| File | Responsibility |
+| --- | --- |
+| app.py | Streamlit UI |
+| rag/api.py | REST API, validation and upload |
+| rag/service.py | Pipeline orchestration and index reuse |
+| rag/ingestion.py | PDF, DOCX, TXT, optional OCR |
+| rag/chunking.py | Chunk windows, overlap, stable identifiers |
+| rag/lexical.py | BM25 inverted index |
+| rag/models.py | Embeddings, vector cache, FAISS and cross-encoder |
+| rag/retrieval.py | Retrieval modes and RRF |
+| rag/generation.py | Ollama prompts, source IDs, extractive answer |
+| rag/store.py | JSON corpus and local storage |
+| rag/evaluation.py | Labeled experiments and metrics |
+| datasets/questions.json | 50 fictional evaluation questions |
+| samples/ | Fictional source documents |
+| tests/test_rag.py | Automated tests |
+| legacy/ | Original v1 implementation retained |
 
-```bash
-cd Intelligent_Document_Question_Answering_System
-```
+## Evaluation and validation
 
-### 2. Create a Virtual Environment
+    python -m unittest discover -s tests -v
+    python -m pytest -q
+    python -m rag.evaluation --modes keyword semantic hybrid reranked --chunking
+    python -m rag.evaluation --modes keyword semantic hybrid reranked --llm --judge
+    python -m scripts.smoke_models --llm
 
-```cmd
-python -m venv .venv
-```
+Measured development-environment baseline: 50 labeled questions (40 answerable, 10 unanswerable), BM25 Precision@4 = 0.275, Recall@4 = 0.85, MRR@4 = 0.8333; unanswerable abstention = 0.70. This small fictional corpus is not a general industry benchmark. Model-assisted comparison, real FAISS and Ollama generation are not yet measured because the actual ML dependencies/model weights were unavailable in the test environment. Tests of retrieval wiring use explicitly injected doubles. Read [Validation](docs/VALIDATION.md) for the exact boundary of verification. Do not claim performance improvements until the model experiments run.
 
-Activate it in Command Prompt:
+For the learning path see [Learning guide](docs/LEARNING_GUIDE.md), [Evaluation guide](docs/EVALUATION.md), and [Migration](docs/MIGRATION.md).
 
-```cmd
-.venv\Scripts\activate
-```
+## Limitations
 
-### 3. Install Python Dependencies
-
-Create a file named `requirements.txt` containing:
-
-```text
-streamlit
-PyPDF2
-faiss-cpu
-numpy
-requests
-sentence-transformers
-```
-
-Install the packages:
-
-```cmd
-pip install -r requirements.txt
-```
-
-### 4. Install Ollama
-
-Download and install Ollama from:
-
-https://ollama.com/download
-
-Download the Llama 3 model:
-
-```cmd
-ollama pull llama3
-```
-
-Make sure Ollama is running on your computer.
-
-### 5. Run the Project
-
-If your main Python file is named `app.py`, run:
-
-```cmd
-streamlit run app.py
-```
-
-Open the local URL displayed in the terminal. It is usually:
-
-http://localhost:8501
-
-## How to Use
-
-1. Open the application in your browser.
-2. Upload a PDF document.
-3. Wait for the document to be processed.
-4. Enter a question related to the PDF.
-5. View the retrieved context and generated answer.
-
-## Important Notes
-
-- Python and Ollama must be installed.
-- The Llama 3 model must be downloaded before asking questions.
-- The first run may take time because the embedding model needs to download.
-- Scanned PDFs may not work correctly because OCR is not implemented.
-- The application uses a local Ollama API at `http://localhost:11434/api/generate`.
-
-## Author
-
-**Kavita Anil Shewale**
-
-## GitHub Repository
-
-https://github.com/Kavitaa2003/Intelligent_Document_Question_Answering_System
+Character-based chunking may truncate a long sentence or exceed the embedding model's token limit. BM25, cosine threshold, reranking and citation formatting are heuristics, not calibrated confidence or proof of faithfulness. OCR and document extraction may miss tables or complex layouts. Citations point to source units, not exact bounding boxes. Local corpus is intentionally small; JSON storage and exhaustive FAISS search favor clarity. Generation is bounded by a local timeout; prompts and validation cannot eliminate hallucination or prompt injection. No production auth, authorization, audit trail, deployment or concurrency guarantee.

@@ -1,0 +1,6 @@
+NORTHSTAR IT SECURITY POLICY (fictional training document)
+Employee passwords must contain at least 12 characters.
+Multi-factor authentication is required for remote access.
+Employees must report suspected security incidents within 2 hours.
+Company laptops lock automatically after 10 minutes of inactivity.
+USB storage devices may be used only with IT approval.

@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-22T16:00:46.924551+00:00",
+  "dataset": "questions.json",
+  "questions": 50,
+  "label_scope": "unique filename and source location; not chunk-level ground truth",
+  "generation_requested": false,
+  "judge_requested": false,
+  "variants": [
+    {
+      "status": "completed",
+      "config": {
+        "mode": "keyword",
+        "strategy": "recursive",
+        "chunk_size": 800,
+        "overlap": 150,
+        "top_k": 4,
+        "candidates": 15,
+        "min_cosine": 0.35
+      },
+      "summary": {
+        "questions": 50,
+        "answerable": 40,
+        "precision_at_k": 0.275,
+        "recall_at_k": 0.85,
+        "mrr_at_k": 0.8333,
+        "key_phrase_coverage": 0.7292,
+        "unanswerable_abstention_rate": 0.7,
+        "answerable_abstention_rate": 0.05,
+        "faithfulness_judge": null,
+        "judge_graded": 0,
+        "generated_llm": 0,
+        "generation_warnings": 0,
+        "vector_backend": null,
+        "first_retrieval_ms": 1.65,
+        "mean_warm_retrieval_ms": 0.0155,
+        "mean_generation_ms": 0.0628
+      },
+      "name": "keyword"
+    },
+    {
+      "name": "semantic",
+      "status": "skipped",
+      "reason": "Unable to load Sentence Transformer. Install AI requirements and download model weights.",
+      "config": {
+        "mode": "semantic",
+        "strategy": "recursive",
+        "chunk_size": 800,
+        "overlap": 150,
+        "top_k": 4,
+        "candidates": 15,
+        "min_cosine": 0.35
+      }
+    },
+    {
+      "name": "hybrid",
+      "status": "skipped",
+      "reason": "Unable to load Sentence Transformer. Install AI requirements and download model weights.",
+      "config": {
+        "mode": "hybrid",
+        "strategy": "recursive",
+        "chunk_size": 800,
+        "overlap": 150,
+        "top_k": 4,
+        "candidates": 15,
+        "min_cosine": 0.35
+      }
+    },
+    {
+      "name": "reranked",
+      "status": "skipped",
+      "reason": "Unable to load Sentence Transformer. Install AI requirements and download model weights.",
+      "config": {
+        "mode": "reranked",
+        "strategy": "recursive",
+        "chunk_size": 800,
+        "overlap": 150,
+        "top_k": 4,
+        "candidates": 15,
+        "min_cosine": 0.35
+      }
+    }
+  ],
+  "models": {
+    "embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "llm": "llama3",
+    "judge": "llama3"
+  },
+  "detail_files": "question_metrics.csv; regenerate full answer and human-review reports using the evaluation CLI"
+}
