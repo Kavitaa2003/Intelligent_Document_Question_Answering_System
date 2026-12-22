@@ -1,6 +1,6 @@
 # From v1 to v2
 
-The original implementation remains in legacy/. The original main-file name now launches the new Streamlit app (which requires the local backend). The main branch is not modified by the upgrade branch.
+The original implementation remains in legacy/. The original main-file name now launches the new Streamlit app (which requires the local backend). The v2 upgrade was reviewed through pull request #1 and merged into the main branch. The exact v1 source remains available in the legacy directory and Git history.
 
 | Previous implementation | Upgrade |
 | --- | --- |

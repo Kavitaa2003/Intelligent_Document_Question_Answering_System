@@ -59,22 +59,82 @@ After setup_core.bat, use an activated environment:
 
 Use the actual sample filenames shown in samples/. CLI and API share a local library; do not run them simultaneously against the same data directory.
 
+## Repository structure
+
+The source code, interface, evaluation artifacts and documentation are separated so each part can be understood and tested independently.
+
+```text
+Intelligent_Document_Question_Answering_System/
+├── rag/                         # Core RAG package
+│   ├── __init__.py
+│   ├── api.py                   # FastAPI endpoints
+│   ├── cli.py                   # Lightweight terminal interface
+│   ├── config.py                # Local settings and resource limits
+│   ├── types.py                 # Document, chunk and retrieval records
+│   ├── ingestion.py             # Document loading and optional OCR
+│   ├── chunking.py              # Fixed and boundary-aware chunking
+│   ├── lexical.py               # BM25 keyword retrieval
+│   ├── models.py                # Embeddings, FAISS and reranker adapters
+│   ├── retrieval.py             # Semantic/hybrid retrieval and rank fusion
+│   ├── generation.py            # Ollama and extractive fallback
+│   ├── service.py               # Pipeline orchestration
+│   ├── store.py                 # Local persistence
+│   └── evaluation.py            # Retrieval and answer evaluation
+├── datasets/
+│   └── questions.json           # 50 labeled evaluation questions
+├── samples/                     # Fictional sample documents
+├── tests/
+│   └── test_rag.py              # Unit and integration tests
+├── results/                     # Measured baseline reports
+│   ├── benchmark.json
+│   ├── benchmark_summary.csv
+│   ├── question_metrics.csv
+│   ├── test-results.txt
+│   └── chunking/                # Chunking comparison reports
+├── docs/                        # Learning, migration and validation guides
+├── scripts/                     # Dataset setup and real-model smoke checks
+├── legacy/                      # Original v1 source retained for reference
+├── app.py                       # Streamlit frontend
+├── Marvellous_Intelligent_Document_Question_Answering_System.py
+│                                # Backward-compatible frontend entry point
+├── requirements.txt             # Full AI and UI dependencies
+├── requirements-core.txt        # Lightweight core dependencies
+├── requirements-dev.txt         # Test dependencies
+├── .env.example                # Configuration template
+├── .gitignore                  # Excludes private/runtime files
+├── setup.bat                   # Full Windows setup
+├── setup_core.bat              # Lightweight Windows setup
+├── start_backend.bat           # Local API
+├── start_ui.bat                # Local frontend
+├── test.bat                    # Run automated tests
+└── README.md
+```
+
+The local `data/`, `.venv/` and `.env` are generated or created on the user's computer and excluded from version control. Model weights are downloaded separately; no private documents or credentials should be committed.
+
+**Start exploring:** [Core package](rag/) · [Sample documents](samples/) · [Tests](tests/) · [Evaluation results](results/) · [Learning guide](docs/LEARNING_GUIDE.md) · [Scripts](scripts/)
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-  U[Streamlit / CLI] --> A[FastAPI / RAG Service]
-  A --> I[Ingestion & metadata]
+  U[Streamlit] --> A[FastAPI]
+  A --> SVC[RAG Service]
+  CLI[Local CLI] --> SVC
+  E[Evaluation runner] --> SVC
+  SVC --> I[Ingestion and source metadata]
   I --> C[Chunking]
   C --> B[BM25]
-  C --> V[Sentence Transformer + FAISS]
+  C --> V[Sentence Transformer and FAISS]
   B --> F[Reciprocal rank fusion]
   V --> F
   F --> R[Optional Cross-Encoder]
-  R --> G[Local Ollama or extractive fallback]
+  B --> G[Local Ollama or extractive fallback]
+  V --> G
   F --> G
+  R --> G
   G --> S[Answer and citations]
-  A --> E[Evaluation & timings]
+  SVC <--> P[Local document and vector storage]
 ```
 
 | File | Responsibility |
@@ -105,7 +165,7 @@ flowchart LR
 
 Measured development-environment baseline: 50 labeled questions (40 answerable, 10 unanswerable), BM25 Precision@4 = 0.275, Recall@4 = 0.85, MRR@4 = 0.8333; unanswerable abstention = 0.70. This small fictional corpus is not a general industry benchmark. Model-assisted comparison, real FAISS and Ollama generation are not yet measured because the actual ML dependencies/model weights were unavailable in the test environment. Tests of retrieval wiring use explicitly injected doubles. Read [Validation](docs/VALIDATION.md) for the exact boundary of verification. Do not claim performance improvements until the model experiments run.
 
-For the learning path see [Learning guide](docs/LEARNING_GUIDE.md), [Evaluation guide](docs/EVALUATION.md), and [Migration](docs/MIGRATION.md).
+For the learning path see [Learning guide](docs/LEARNING_GUIDE.md), [Evaluation guide](docs/EVALUATION.md), [Migration](docs/MIGRATION.md), and [how to read the results](results/README.md).
 
 ## Limitations
 
